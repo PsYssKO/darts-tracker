@@ -3,128 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏆 Coupe du Monde de Fléchettes PDC 2026</title>
+    <title>🏆 Championnat du Monde de Fléchettes PDC 2027</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
             color: #eee;
             min-height: 100vh;
             padding: 20px;
         }
-        .container { max-width: 1000px; margin: 0 auto; }
+        .container { max-width: 1200px; margin: 0 auto; }
         header {
             text-align: center;
             padding: 30px 0;
             border-bottom: 2px solid #e94560;
             margin-bottom: 30px;
         }
-        h1 { font-size: 1.8rem; color: #e94560; margin-bottom: 5px; }
+        h1 { font-size: 1.6rem; color: #e94560; margin-bottom: 5px; }
         .subtitle { color: #888; font-size: 0.9rem; }
-        .trophy { font-size: 3rem; margin-bottom: 10px; }
-        .winner-banner {
-            background: linear-gradient(135deg, #e94560, #b83b50);
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .winner-banner h2 { color: white; font-size: 1.5rem; margin-bottom: 5px; }
-        .winner-banner p { color: #ffddee; }
-        .btn {
+        .live-indicator {
+            display: inline-block;
             background: #e94560;
             color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: background 0.2s;
-        }
-        .btn:hover { background: #ff6b81; }
-        .btn-secondary { background: #533483; }
-        .btn-secondary:hover { background: #6a4c93; }
-        .btn-small { padding: 5px 12px; font-size: 0.8rem; }
-        .section {
-            background: rgba(255,255,255,0.05);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-        .section h2 {
-            color: #e94560;
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .player-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 10px;
-        }
-        .player-card {
-            background: rgba(255,255,255,0.08);
-            padding: 12px;
-            border-radius: 8px;
-            border-left: 3px solid #e94560;
-        }
-        .player-card .name { font-weight: 600; }
-        .player-card .country { font-size: 0.8rem; color: #888; }
-        .match-card {
-            background: rgba(255,255,255,0.08);
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        .match-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            align-items: center;
-        }
-        .badge {
-            padding: 3px 10px;
+            padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 500;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
         }
-        .badge-group { background: #1e3a5f; color: #7eb8e8; }
-        .badge-round_of_32, .badge-second_round { background: #1e4d2b; color: #7ee8a2; }
-        .badge-quarter_final { background: #4d2b1e; color: #e8a27e; }
-        .badge-semi_final { background: #4d1e2b; color: #e87e9e; }
-        .badge-final { background: #3d1e4d; color: #c77ee8; }
-        .status-scheduled { background: #333; color: #888; }
-        .status-live { background: #4d1e1e; color: #ff6b6b; }
-        .status-completed { background: #1e4d2b; color: #7ee8a2; }
-        .match-players {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
-        .match-player { flex: 1; }
-        .match-player.right { text-align: right; }
-        .match-player .name { font-weight: 600; }
-        .match-player .country { font-size: 0.8rem; color: #888; }
-        .match-score {
-            font-size: 1.5rem;
-            font-weight: bold;
-            padding: 8px 20px;
-            background: #2a2a3e;
-            border-radius: 8px;
-            min-width: 100px;
-            text-align: center;
-        }
-        .match-score.winner { color: #7ee8a2; }
-        .empty-state {
-            text-align: center;
-            color: #666;
-            padding: 30px;
-            font-style: italic;
-        }
+        @keyframes pulse { 50% { opacity: 0.6; } }
         .tabs {
             display: flex;
             gap: 10px;
@@ -140,168 +48,219 @@
         }
         .tab.active { background: #e94560; }
         .tab:hover:not(.active) { background: rgba(255,255,255,0.1); }
-        .hidden { display: none; }
+        .section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            color: #e94560;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .round-section { margin-bottom: 25px; }
+        .round-title {
+            color: #e94560;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #333;
+        }
+        .match-card {
+            background: rgba(255,255,255,0.06);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .match-player { flex: 1; }
+        .match-player .name { font-weight: 500; font-size: 0.95rem; }
+        .match-player .country { font-size: 0.75rem; color: #666; }
+        .match-player.winner .name { color: #7ee8a2; }
+        .match-player.loser .name { color: #666; }
+        .match-score {
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 5px 15px;
+            background: #2a2a3e;
+            border-radius: 6px;
+            min-width: 60px;
+            text-align: center;
+        }
+        .match-score.winner { color: #7ee8a2; }
+        .seed-badge {
+            display: inline-block;
+            background: #533483;
+            color: #c77ee8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+        }
+        .player-card {
+            background: rgba(255,255,255,0.06);
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .player-card .name { font-weight: 500; font-size: 0.9rem; }
+        .player-card .country { font-size: 0.75rem; color: #666; }
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
         }
         .stat-card {
-            background: rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.06);
             padding: 15px;
             border-radius: 8px;
             text-align: center;
         }
-        .stat-value { font-size: 1.5rem; font-weight: bold; color: #e94560; }
-        .stat-label { font-size: 0.8rem; color: #888; margin-top: 5px; }
-        .bracket-round { margin-bottom: 25px; }
-        .bracket-round h3 { color: #e94560; margin-bottom: 10px; font-size: 1rem; }
+        .stat-value { font-size: 1.4rem; font-weight: bold; color: #e94560; }
+        .stat-label { font-size: 0.75rem; color: #888; margin-top: 4px; }
+        .highlight-card {
+            background: linear-gradient(135deg, rgba(233,69,96,0.2), rgba(83,52,131,0.2));
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #e94560;
+        }
+        .highlight-card .title { color: #e94560; font-weight: 600; margin-bottom: 5px; }
+        .highlight-card .desc { color: #aaa; font-size: 0.85rem; }
+        .hidden { display: none; }
+        .flag { font-size: 1rem; margin-right: 5px; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <div class="trophy">🏆</div>
-            <h1>Coupe du Monde de Fléchettes PDC 2026</h1>
-            <div class="subtitle">BetVictor World Cup of Darts — 11-14 Juin 2026, Francfort</div>
+            <h1>🏆 Championnat du Monde PDC 2027</h1>
+            <div class="subtitle">Paddy Power World Darts Championship — Alexandra Palace, Londres</div>
+            <div class="subtitle">11 Déc 2026 → 3 Jan 2027 · 128 joueurs · 5 000 000 £</div>
+            <div class="live-indicator">🔴 EN COURS — 1er tour</div>
         </header>
 
-        <div class="winner-banner">
-            <h2>🏆 Champion : Angleterre</h2>
-            <p>Luke Littler & Luke Humphries — ont battu les Pays-Bas 10-5 en finale</p>
-        </div>
-
         <div class="tabs">
-            <div class="tab active" onclick="showTab('bracket')">🏆 Tableau</div>
-            <div class="tab" onclick="showTab('players')">👥 Joueurs (80)</div>
-            <div class="tab" onclick="showTab('stats')">📈 Stats</div>
+            <div class="tab active" onclick="showTab('results')">📊 Résultats</div>
+            <div class="tab" onclick="showTab('players')">👥 Joueurs</div>
+            <div class="tab" onclick="showTab('highlights')">⭐ Faits marquants</div>
         </div>
 
-        <!-- Bracket Tab -->
-        <div id="tab-bracket">
+        <!-- Results Tab -->
+        <div id="tab-results">
             <div class="section">
-                <h2>Phase finale</h2>
-                <div id="knockout-bracket"></div>
+                <h2>🔴 1er tour — En cours (11-19 Déc)</h2>
+                <div id="first-round"></div>
             </div>
             <div class="section">
-                <h2>Phase de groupes — Qualifiés</h2>
-                <div id="group-qualifiers"></div>
+                <h2>⏳ Prochains tours</h2>
+                <p style="color:#666;font-style:italic">2e tour : 20-22 Déc · 3e tour : 23-27 Déc · 4e tour : 28-29 Déc · Quarts : 30-31 Déc · Demis : 1-2 Jan · Finale : 3 Jan</p>
             </div>
         </div>
 
         <!-- Players Tab -->
         <div id="tab-players" class="hidden">
             <div class="section">
-                <h2>Joueurs participants (40 nations, 80 joueurs)</h2>
+                <h2>👥 Joueurs en lice (128)</h2>
                 <div id="players-list" class="player-grid"></div>
             </div>
         </div>
 
-        <!-- Stats Tab -->
-        <div id="tab-stats" class="hidden">
+        <!-- Highlights Tab -->
+        <div id="tab-highlights" class="hidden">
             <div class="section">
-                <h2>Statistiques globales</h2>
-                <div class="stats-grid" id="global-stats"></div>
-            </div>
-            <div class="section">
-                <h2>Podium</h2>
-                <div id="podium"></div>
+                <h2>⭐ Faits marquants du 1er tour</h2>
+                <div id="highlights-list"></div>
             </div>
         </div>
     </div>
 
     <script>
-        // ===== Tournament Data: 2026 PDC World Cup of Darts =====
-        const TOURNAMENT_DATA = {
-            players: [
-                // Top 4 seeds
-                { id: 1, name: "Luke Littler", country: "Angleterre", team: "Angleterre" },
-                { id: 2, name: "Luke Humphries", country: "Angleterre", team: "Angleterre" },
-                { id: 3, name: "Gian van Veen", country: "Pays-Bas", team: "Pays-Bas" },
-                { id: 4, name: "Michael van Gerwen", country: "Pays-Bas", team: "Pays-Bas" },
-                { id: 5, name: "Josh Rock", country: "Irlande du Nord", team: "Irlande du Nord" },
-                { id: 6, name: "Daryl Gurney", country: "Irlande du Nord", team: "Irlande du Nord" },
-                { id: 7, name: "Gary Anderson", country: "Écosse", team: "Écosse" },
-                { id: 8, name: "Cameron Menzies", country: "Écosse", team: "Écosse" },
-                // Group stage seeds
-                { id: 9, name: "Martin Schindler", country: "Allemagne", team: "Allemagne" },
-                { id: 10, name: "Ricardo Pietreczko", country: "Allemagne", team: "Allemagne" },
-                { id: 11, name: "Mike De Decker", country: "Belgique", team: "Belgique" },
-                { id: 12, name: "Dimitri Van den Bergh", country: "Belgique", team: "Belgique" },
-                { id: 13, name: "Jonny Clayton", country: "Pays de Galles", team: "Pays de Galles" },
-                { id: 14, name: "Nick Kenny", country: "Pays de Galles", team: "Pays de Galles" },
-                { id: 15, name: "William O'Connor", country: "Irlande", team: "Irlande" },
-                { id: 16, name: "Mickey Mansell", country: "Irlande", team: "Irlande" },
-                { id: 17, name: "Krzysztof Ratajski", country: "Pologne", team: "Pologne" },
-                { id: 18, name: "Sebastian Białecki", country: "Pologne", team: "Pologne" },
-                { id: 19, name: "Jeffrey de Graaf", country: "Suède", team: "Suède" },
-                { id: 20, name: "Oskar Lukasiak", country: "Suède", team: "Suède" },
-                { id: 21, name: "Damon Heta", country: "Australie", team: "Australie" },
-                { id: 22, name: "Adam Leek", country: "Australie", team: "Australie" },
-                { id: 23, name: "Karel Sedláček", country: "Tchéquie", team: "Tchéquie" },
-                { id: 24, name: "Adam Gawlas", country: "Tchéquie", team: "Tchéquie" },
-                { id: 25, name: "Mensur Suljović", country: "Autriche", team: "Autriche" },
-                { id: 26, name: "Rusty-Jake Rodriguez", country: "Autriche", team: "Autriche" },
-                { id: 27, name: "Madars Razma", country: "Lettonie", team: "Lettonie" },
-                { id: 28, name: "Valters Melderis", country: "Lettonie", team: "Lettonie" },
-                { id: 29, name: "Boris Krčmar", country: "Croatie", team: "Croatie" },
-                { id: 30, name: "Pero Ljubić", country: "Croatie", team: "Croatie" },
-                { id: 31, name: "Jani Haavisto", country: "Finlande", team: "Finlande" },
-                { id: 32, name: "Jonas Masalin", country: "Finlande", team: "Finlande" },
-                // Unseeded / other nations
-                { id: 33, name: "Cristo Reyes", country: "Espagne", team: "Espagne" },
-                { id: 34, name: "José Justicia", country: "Espagne", team: "Espagne" },
-                { id: 35, name: "Man Lok Leung", country: "Hong Kong", team: "Hong Kong" },
-                { id: 36, name: "Lok Yin Lee", country: "Hong Kong", team: "Hong Kong" },
-                { id: 37, name: "Benjamin Pratnemer", country: "Slovénie", team: "Slovénie" },
-                { id: 38, name: "Stefano Božiček", country: "Slovénie", team: "Slovénie" },
-                { id: 39, name: "Thibault Tricole", country: "France", team: "France" },
-                { id: 40, name: "Nicolas Thuillier", country: "France", team: "France" },
-                { id: 41, name: "Cor Dekker", country: "Norvège", team: "Norvège" },
-                { id: 42, name: "Kent Jøran Sivertsen", country: "Norvège", team: "Norvège" },
-                { id: 43, name: "Adam Sevada", country: "États-Unis", team: "États-Unis" },
-                { id: 44, name: "Stowe Buntz", country: "États-Unis", team: "États-Unis" },
-                { id: 45, name: "Haruki Muramatsu", country: "Japon", team: "Japon" },
-                { id: 46, name: "Motomu Sakai", country: "Japon", team: "Japon" },
-                { id: 47, name: "Phuay Wei Tan", country: "Singapour", team: "Singapour" },
-                { id: 48, name: "Paul Lim", country: "Singapour", team: "Singapour" },
-            ],
-            knockoutMatches: [
-                // Second round (13 June)
-                { id: 1, stage: "second_round", p1: "Angleterre", p1Players: [1,2], p2: "Espagne", p2Players: [33,34], score1: 8, score2: 5, status: "completed" },
-                { id: 2, stage: "second_round", p1: "Irlande du Nord", p1Players: [5,6], p2: "Belgique", p2Players: [11,12], score1: 8, score2: 7, status: "completed" },
-                { id: 3, stage: "second_round", p1: "Pays-Bas", p1Players: [3,4], p2: "Suède", p2Players: [19,20], score1: 8, score2: 6, status: "completed" },
-                { id: 4, stage: "second_round", p1: "Écosse", p1Players: [7,8], p2: "Norvège", p2Players: [41,42], score1: 8, score2: 0, status: "completed" },
-                { id: 5, stage: "second_round", p1: "Allemagne", p1Players: [9,10], p2: "Tchéquie", p2Players: [23,24], score1: 8, score2: 6, status: "completed" },
-                { id: 6, stage: "second_round", p1: "Pays de Galles", p1Players: [13,14], p2: "États-Unis", p2Players: [43,44], score1: 8, score2: 5, status: "completed" },
-                { id: 7, stage: "second_round", p1: "Lettonie", p1Players: [27,28], p2: "France", p2Players: [39,40], score1: 7, score2: 6, status: "completed" },
-                { id: 8, stage: "second_round", p1: "Irlande", p1Players: [15,16], p2: "Pologne", p2Players: [17,18], score1: 8, score2: 5, status: "completed" },
-                // Quarter-finals (14 June)
-                { id: 9, stage: "quarter_final", p1: "Écosse", p1Players: [7,8], p2: "Irlande", p2Players: [15,16], score1: 8, score2: 5, status: "completed" },
-                { id: 10, stage: "quarter_final", p1: "Angleterre", p1Players: [1,2], p2: "Pays de Galles", p2Players: [13,14], score1: 8, score2: 7, status: "completed" },
-                { id: 11, stage: "quarter_final", p1: "Irlande du Nord", p1Players: [5,6], p2: "Lettonie", p2Players: [27,28], score1: 8, score2: 7, status: "completed" },
-                { id: 12, stage: "quarter_final", p1: "Pays-Bas", p1Players: [3,4], p2: "Allemagne", p2Players: [9,10], score1: 8, score2: 4, status: "completed" },
-                // Semi-finals (14 June)
-                { id: 13, stage: "semi_final", p1: "Angleterre", p1Players: [1,2], p2: "Écosse", p2Players: [7,8], score1: 8, score2: 3, status: "completed" },
-                { id: 14, stage: "semi_final", p1: "Pays-Bas", p1Players: [3,4], p2: "Irlande du Nord", p2Players: [5,6], score1: 8, score2: 2, status: "completed" },
-                // Final (14 June)
-                { id: 15, stage: "final", p1: "Angleterre", p1Players: [1,2], p2: "Pays-Bas", p2Players: [3,4], score1: 10, score2: 5, status: "completed" },
-            ],
-            groupQualifiers: [
-                { group: "A", team: "Allemagne", players: [9,10] },
-                { group: "B", team: "Belgique", players: [11,12] },
-                { group: "C", team: "Pays de Galles", players: [13,14] },
-                { group: "D", team: "Irlande", players: [15,16] },
-                { group: "E", team: "Pologne", players: [17,18] },
-                { group: "F", team: "Suède", players: [19,20] },
-                { group: "G", team: "États-Unis", players: [43,44] },
-                { group: "H", team: "Tchéquie", players: [23,24] },
-                { group: "I", team: "France", players: [39,40] },
-                { group: "J", team: "Lettonie", players: [27,28] },
-                { group: "K", team: "Espagne", players: [33,34] },
-                { group: "L", team: "Norvège", players: [41,42] },
-            ]
+        // ===== 2027 PDC World Darts Championship Data =====
+        // Source: Wikipedia — results as of first round (Dec 11-19, 2026)
+
+        const COUNTRY_FLAGS = {
+            "Angleterre": "🏴", "Écosse": "🏴", "Pays de Galles": "🏴", "Irlande du Nord": "🏴",
+            "Irlande": "🇮🇪", "Pays-Bas": "🇳🇱", "Allemagne": "🇩🇪", "Belgique": "🇧🇪",
+            "Pologne": "🇵🇱", "Suède": "🇸🇪", "Australie": "🇦🇺", "Tchéquie": "🇨🇿",
+            "Autriche": "🇦🇹", "Lettonie": "🇱🇻", "Croatie": "🇭🇷", "Finlande": "🇫🇮",
+            "Espagne": "🇪🇸", "Hong Kong": "🇭🇰", "Slovénie": "🇸🇮", "France": "🇫🇷",
+            "Norvège": "🇳🇴", "États-Unis": "🇺🇸", "Japon": "🇯🇵", "Singapour": "🇸🇬",
+            "Canada": "🇨🇦", "Turquie": "🇹🇷", "Macau": "🌏", "Chine": "🇨🇳",
+            "Inde": "🇮🇳", "Philippines": "🇵🇭", "Thaïlande": "🇹🇭", "Portugal": "🇵🇹",
+            "Nouvelle-Zélande": "🇳🇿", "Afrique du Sud": "🇿🇦", "Kenya": "🇰🇪",
+            "Hongrie": "🇭🇺", "Lituanie": "🇱🇹", "Argentine": "🇦🇷", "Danemark": "🇩🇰"
         };
+
+        // First round results (best of 5 sets, first to 3)
+        const FIRST_ROUND = [
+            // Day 1 - Dec 11
+            { p1: "Joe Cullen", p1c: "Angleterre", p1s: 3, p2: "Tommy Morris", p2c: "Angleterre", p2s: 1 },
+            { p1: "Max Hopp", p1c: "Allemagne", p1s: 3, p2: "Greg Ritchie", p2c: "Écosse", p2s: 2 },
+            { p1: "Luke Littler", p1c: "Angleterre", p1s: 3, p2: "Christian Kist", p2c: "Pays-Bas", p2s: 0, seed1: 1 },
+            { p1: "Jeffrey de Graaf", p1c: "Suède", p1s: 3, p2: "David Fidler", p2c: "Tchéquie", p2s: 0 },
+            // Day 2 - Dec 12
+            { p1: "Scott Williams", p1c: "Angleterre", p1s: 3, p2: "Jeffrey de Zwaan", p2c: "Pays-Bas", p2s: 0 },
+            { p1: "Jack Drayton", p1c: "Angleterre", p1s: 3, p2: "Cameron Menzies", p2c: "Écosse", p2s: 0, seed2: 25 },
+            { p1: "Callan Rydz", p1c: "Angleterre", p1s: 3, p2: "Kaya Baysal", p2c: "Turquie", p2s: 0 },
+            { p1: "Wessel Nijman", p1c: "Pays-Bas", p1s: 3, p2: "Jamai van den Herik", p2c: "Pays-Bas", p2s: 2, seed1: 11 },
+            { p1: "Adam Sevada", p1c: "États-Unis", p1s: 3, p2: "Maik Kuivenhoven", p2c: "Pays-Bas", p2s: 2 },
+            { p1: "Beau Greaves", p1c: "Angleterre", p1s: 3, p2: "James Wade", p2c: "Angleterre", p2s: 0, seed2: 8 },
+            { p1: "Gabriel Clemens", p1c: "Allemagne", p1s: 3, p2: "Mal Cuming", p2c: "Australie", p2s: 2 },
+            { p1: "Gian van Veen", p1c: "Pays-Bas", p1s: 3, p2: "Fred Krueger", p2c: "États-Unis", p2s: 0, seed1: 2 },
+            { p1: "Gary Anderson", p1c: "Écosse", p1s: 3, p2: "Jurjen van der Velde", p2c: "Pays-Bas", p2s: 0, seed1: 18 },
+            { p1: "Cor Dekker", p1c: "Norvège", p1s: 3, p2: "Chris Dobey", p2c: "Angleterre", p2s: 2, seed2: 16 },
+            { p1: "Connor Scutt", p1c: "Angleterre", p1s: 3, p2: "Carl Wilson", p2c: "Angleterre", p2s: 1 },
+            { p1: "Ross Smith", p1c: "Angleterre", p1s: 3, p2: "Rusty-Jake Rodriguez", p2c: "Autriche", p2s: 1, seed1: 7 },
+            { p1: "Haruki Muramatsu", p1c: "Japon", p1s: 3, p2: "Kim Huybrechts", p2c: "Belgique", p2s: 0 },
+            { p1: "Rob Cross", p1c: "Angleterre", p1s: 3, p2: "Derek Coulson", p2c: "Pays de Galles", p2s: 0, seed1: 24 },
+            { p1: "Michael Smith", p1c: "Angleterre", p1s: 3, p2: "Brody Klinge", p2c: "Australie", p2s: 0 },
+            { p1: "Joe Hunt", p1c: "Angleterre", p1s: 3, p2: "Jonny Clayton", p2c: "Pays de Galles", p2s: 2, seed2: 5 },
+            { p1: "Ryan Searle", p1c: "Angleterre", p1s: 3, p2: "Tom Sykes", p2c: "Angleterre", p2s: 2, seed1: 14 },
+            { p1: "Charlie Manby", p1c: "Angleterre", p1s: 3, p2: "James Hurrell", p2c: "Angleterre", p2s: 2 },
+            { p1: "Archie Self", p1c: "Angleterre", p1s: 3, p2: "Cristo Reyes", p2c: "Espagne", p2s: 1 },
+            { p1: "Damon Heta", p1c: "Australie", p1s: 3, p2: "Anton Östlund", p2c: "Suède", p2s: 2, seed1: 22 },
+            { p1: "Luke Humphries", p1c: "Angleterre", p1s: 3, p2: "Owen Bates", p2c: "Angleterre", p2s: 0, seed1: 4 },
+            { p1: "Christian Perez", p1c: "Philippines", p1s: 3, p2: "Sebastian Białecki", p2c: "Pologne", p2s: 1 },
+            { p1: "Rob Owen", p1c: "Pays de Galles", p1s: 3, p2: "David Cameron", p2c: "Canada", p2s: 0 },
+            { p1: "Adam Gawlas", p1c: "Tchéquie", p1s: 3, p2: "Josh Rock", p2c: "Irlande du Nord", p2s: 1, seed2: 13 },
+            { p1: "Raymond van Barneveld", p1c: "Pays-Bas", p1s: 3, p2: "Gemma Hayter", p2c: "Angleterre", p2s: 1 },
+            { p1: "Niko Springer", p1c: "Allemagne", p1s: 3, p2: "Tom Bissell", p2c: "Angleterre", p2s: 2, seed1: 29 },
+            { p1: "Raymond Smith", p1c: "Australie", p1s: 3, p2: "Gerwyn Price", p2c: "Pays de Galles", p2s: 2, seed2: 3 },
+            { p1: "Bradley Brooks", p1c: "Angleterre", p1s: 3, p2: "Paul Krohne", p2c: "Allemagne", p2s: 2 },
+            { p1: "Ritchie Edhouse", p1c: "Angleterre", p1s: 3, p2: "Darius Labanauskas", p2c: "Lituanie", p2s: 1 },
+            { p1: "Ricky Evans", p1c: "Angleterre", p1s: 3, p2: "Darryl Pilgrim", p2c: "Angleterre", p2s: 0 },
+            { p1: "Stephen Bunting", p1c: "Angleterre", p1s: 3, p2: "Motomu Sakai", p2c: "Japon", p2s: 0, seed1: 10 },
+            { p1: "Michael van Gerwen", p1c: "Pays-Bas", p1s: 3, p2: "José Marquês", p2c: "Portugal", p2s: 0, seed1: 6 },
+            { p1: "Ryuta Arihara", p1c: "Japon", p1s: 3, p2: "Brendan Dolan", p2c: "Irlande", p2s: 2 },
+            { p1: "Ryan Joyce", p1c: "Angleterre", p1s: 3, p2: "Leon Weber", p2c: "Allemagne", p2s: 2, seed1: 27 },
+            { p1: "Henry Coates", p1c: "Angleterre", p1s: 3, p2: "Peter Wright", p2c: "Écosse", p2s: 1, seed2: 33 },
+            { p1: "Martin Schindler", p1c: "Allemagne", p1s: 3, p2: "Mario Vandenbogaerde", p2c: "Belgique", p2s: 1, seed1: 12 },
+            { p1: "Cam Crabtree", p1c: "Angleterre", p1s: 3, p2: "Mickey Mansell", p2c: "Irlande", p2s: 0 },
+            { p1: "Keane Barry", p1c: "Irlande", p1s: 3, p2: "Fallon Sherrock", p2c: "Angleterre", p2s: 1 },
+            { p1: "Nathan Aspinall", p1c: "Angleterre", p1s: 3, p2: "Jimmy van Schie", p2c: "Pays-Bas", p2s: 1, seed1: 9 },
+            { p1: "Danny Noppert", p1c: "Pays-Bas", p1s: 3, p2: "Brayden Hall", p2c: "Canada", p2s: 2, seed1: 15 },
+            { p1: "Man Lok Leung", p1c: "Hong Kong", p1s: 3, p2: "Richard Veenstra", p2c: "Pays-Bas", p2s: 0 },
+            { p1: "Nitin Kumar", p1c: "Inde", p1s: 3, p2: "Mike De Decker", p2c: "Belgique", p2s: 2, seed2: 34 },
+            { p1: "Luke Woodhouse", p1c: "Angleterre", p1s: 3, p2: "Ben Robb", p2c: "Nouvelle-Zélande", p2s: 1, seed1: 19 },
+        ];
+
+        const HIGHLIGHTS = [
+            { title: "🥈 Beau Greaves fait historia", desc: "2ème femme à gagner un match au Championnat du Monde PDC, bat James Wade (8e tête de série) 3-0" },
+            { title: "🇳🇴 Cor Dekker, première victoire norvégienne", desc: "Bat Chris Dobey (16e tête de série) 3-2 en tie-break après avoir concédé une 170" },
+            { title: "🇮🇳 6 joueurs asiatiques en 2e tour", desc: "Record du tournoi — Nitin Kumar (Inde), Man Lok Leung (Hong Kong), Haruki Muramatsu (Japon), Ryuta Arihara (Japon), Christian Perez (Philippines), Nitin Kumar" },
+            { title: "🏆 Luke Littler en tête", desc: "Tenant du titre bat Christian Kist 3-0 avec une moyenne de 102.10" },
+            { title: "😮 Joe Hunt crée la surprise", desc: "Bat Jonny Clayton (5e tête de série) 3-2 en ses débuts, après être passé de 0-2 à 2-2" },
+            { title: "🎯 Ray Smith élimine Gerwyn Price", desc: "Bat le 3e tête de série 3-2 en tie-break" },
+            { title: "👶 Archie Self, 17 ans", desc: "Plus jeune vainqueur depuis 2 ans, bat Cristo Reyes 3-1" },
+        ];
 
         // ===== Tabs =====
         function showTab(tab) {
@@ -309,121 +268,100 @@
             event.target.classList.add('active');
             document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
             document.getElementById('tab-' + tab).classList.remove('hidden');
-            if (tab === 'bracket') renderBracket();
+            if (tab === 'results') renderFirstRound();
             if (tab === 'players') renderPlayers();
-            if (tab === 'stats') renderStats();
+            if (tab === 'highlights') renderHighlights();
         }
 
-        // ===== Bracket =====
-        function renderBracket() {
-            const stages = [
-                { key: 'second_round', label: '32èmes de finale (13 Juin)' },
-                { key: 'quarter_final', label: 'Quarts de finale (14 Juin)' },
-                { key: 'semi_final', label: 'Demi-finales (14 Juin)' },
-                { key: 'final', label: 'Finale (14 Juin)' },
-            ];
-            const stageLabels = {
-                second_round: '32èmes', quarter_final: 'Quarts', semi_final: 'Demi-finales', final: 'Finale'
-            };
+        function flag(country) {
+            return COUNTRY_FLAGS[country] || "🌍";
+        }
 
-            document.getElementById('knockout-bracket').innerHTML = stages.map(s => {
-                const matches = TOURNAMENT_DATA.knockoutMatches.filter(m => m.stage === s.key);
+        // ===== First Round =====
+        function renderFirstRound() {
+            const container = document.getElementById('first-round');
+            container.innerHTML = FIRST_ROUND.map(m => {
+                const p1Winner = m.p1s > m.p2s;
+                const p2Winner = m.p2s > m.p1s;
                 return `
-                <div class="bracket-round">
-                    <h3>${s.label}</h3>
-                    ${matches.map(m => `
-                        <div class="match-card">
-                            <div class="match-header">
-                                <span class="badge badge-${m.stage}">${stageLabels[m.stage]}</span>
-                                <span class="badge status-completed">✅ Terminé</span>
-                            </div>
-                            <div class="match-players">
-                                <div class="match-player ${m.score1 > m.score2 ? '' : ''}">
-                                    <div class="name ${m.score1 > m.score2 ? 'winner' : ''}" style="${m.score1 > m.score2 ? 'color:#7ee8a2' : ''}">${m.p1}</div>
-                                    <div class="country">${m.p1Players.map(id => TOURNAMENT_DATA.players.find(p => p.id === id)?.name).join(' & ')}</div>
-                                </div>
-                                <div class="match-score ${m.score1 > m.score2 ? 'winner' : ''}">${m.score1} - ${m.score2}</div>
-                                <div class="match-player right">
-                                    <div class="name" style="${m.score2 > m.score1 ? 'color:#7ee8a2' : ''}">${m.p2}</div>
-                                    <div class="country">${m.p2Players.map(id => TOURNAMENT_DATA.players.find(p => p.id === id)?.name).join(' & ')}</div>
-                                </div>
-                            </div>
-                        </div>
-                    `).join('')}
+                <div class="match-card">
+                    <div class="match-player ${p1Winner ? 'winner' : 'loser'}">
+                        <div class="name">${flag(m.p1c)} ${m.p1}${m.seed1 ? `<span class="seed-badge">(${m.seed1})</span>` : ''}</div>
+                        <div class="country">${m.p1c}</div>
+                    </div>
+                    <div class="match-score ${p1Winner ? 'winner' : ''}">${m.p1s} - ${m.p2s}</div>
+                    <div class="match-player right ${p2Winner ? 'winner' : 'loser'}" style="text-align:right">
+                        <div class="name">${m.p2}${m.seed2 ? `<span class="seed-badge">(${m.seed2})</span>` : ''} ${flag(m.p2c)}</div>
+                        <div class="country">${m.p2c}</div>
+                    </div>
                 </div>
                 `;
             }).join('');
-
-            // Group qualifiers
-            document.getElementById('group-qualifiers').innerHTML = `
-                <div class="player-grid">
-                    ${TOURNAMENT_DATA.groupQualifiers.map(g => `
-                        <div class="player-card">
-                            <div class="name">Groupe ${g.group} : ${g.team}</div>
-                            <div class="country">${g.players.map(id => TOURNAMENT_DATA.players.find(p => p.id === id)?.name).join(' & ')}</div>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
         }
 
         // ===== Players =====
         function renderPlayers() {
-            const list = document.getElementById('players-list');
-            list.innerHTML = TOURNAMENT_DATA.players.map(p => `
+            // Extract unique players from matches
+            const playerMap = new Map();
+            FIRST_ROUND.forEach(m => {
+                if (!playerMap.has(m.p1)) playerMap.set(m.p1, { name: m.p1, country: m.p1c, seed: m.seed1 });
+                if (!playerMap.has(m.p2)) playerMap.set(m.p2, { name: m.p2, country: m.p2c, seed: m.seed2 });
+            });
+            const players = [...playerMap.values()].sort((a, b) => (a.seed || 999) - (b.seed || 999));
+
+            document.getElementById('players-list').innerHTML = players.map(p => `
                 <div class="player-card">
-                    <div class="name">${p.name}</div>
-                    <div class="country">${p.country} — Équipe ${p.team}</div>
+                    <div class="name">${flag(p.country)} ${p.name}${p.seed ? `<span class="seed-badge">(${p.seed})</span>` : ''}</div>
+                    <div class="country">${p.country}</div>
+                </div>
+            `).join('');
+        }
+
+        // ===== Highlights =====
+        function renderHighlights() {
+            document.getElementById('highlights-list').innerHTML = HIGHLIGHTS.map(h => `
+                <div class="highlight-card">
+                    <div class="title">${h.title}</div>
+                    <div class="desc">${h.desc}</div>
                 </div>
             `).join('');
         }
 
         // ===== Stats =====
         function renderStats() {
-            const totalPlayers = TOURNAMENT_DATA.players.length;
-            const totalMatches = TOURNAMENT_DATA.knockoutMatches.length;
-            const nations = [...new Set(TOURNAMENT_DATA.players.map(p => p.country))].length;
+            const totalMatches = FIRST_ROUND.length;
+            const whitewashes = FIRST_ROUND.filter(m => m.p1s === 3 && m.p2s === 0 || m.p2s === 3 && m.p1s === 0).length;
+            const deciders = FIRST_ROUND.filter(m => Math.max(m.p1s, m.p2s) === 3 && Math.min(m.p1s, m.p2s) === 2).length;
+            const countries = [...new Set(FIRST_ROUND.flatMap(m => [m.p1c, m.p2c]))].length;
 
-            document.getElementById('global-stats').innerHTML = `
-                <div class="stat-card">
-                    <div class="stat-value">${totalPlayers}</div>
-                    <div class="stat-label">Joueurs</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value">${nations}</div>
-                    <div class="stat-label">Nations</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value">${totalMatches}</div>
-                    <div class="stat-label">Matchs phase finale</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value">40</div>
-                    <div class="stat-label">Équipes au total</div>
-                </div>
-            `;
-
-            document.getElementById('podium').innerHTML = `
-                <div class="player-grid">
-                    <div class="player-card" style="border-left-color:#ffd700;background:rgba(255,215,0,0.1)">
-                        <div class="name">🥇 Angleterre</div>
-                        <div class="country">Luke Littler & Luke Humphries — 6ème titre</div>
+            // Add stats to the results tab header
+            const statsHtml = `
+                <div class="stats-grid" style="margin-bottom:20px">
+                    <div class="stat-card">
+                        <div class="stat-value">${totalMatches}</div>
+                        <div class="stat-label">Matchs joués</div>
                     </div>
-                    <div class="player-card" style="border-left-color:#c0c0c0">
-                        <div class="name">🥈 Pays-Bas</div>
-                        <div class="country">Gian van Veen & Michael van Gerwen</div>
+                    <div class="stat-card">
+                        <div class="stat-value">${whitewashes}</div>
+                        <div class="stat-label">Whitewashes (3-0)</div>
                     </div>
-                    <div class="player-card" style="border-left-color:#cd7f32">
-                        <div class="name">🥉 Demi-finalistes</div>
-                        <div class="country">Écosse (Anderson/Menzies) & Irlande du Nord (Rock/Gurney)</div>
+                    <div class="stat-card">
+                        <div class="stat-value">${deciders}</div>
+                        <div class="stat-label">Matchs en deciding set</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${countries}</div>
+                        <div class="stat-label">Nationalités</div>
                     </div>
                 </div>
             `;
+            document.getElementById('tab-results').insertAdjacentHTML('afterbegin', statsHtml);
         }
 
         // ===== Init =====
-        renderBracket();
+        renderFirstRound();
         renderPlayers();
+        renderHighlights();
         renderStats();
     </script>
 </body>
