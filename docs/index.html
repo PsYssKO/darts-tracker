@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏆 Coupe du Monde de Fléchettes PDC 2026/2027</title>
+    <title>🏆 Coupe du Monde de Fléchettes PDC 2026</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -13,7 +13,7 @@
             min-height: 100vh;
             padding: 20px;
         }
-        .container { max-width: 900px; margin: 0 auto; }
+        .container { max-width: 1000px; margin: 0 auto; }
         header {
             text-align: center;
             padding: 30px 0;
@@ -22,6 +22,16 @@
         }
         h1 { font-size: 1.8rem; color: #e94560; margin-bottom: 5px; }
         .subtitle { color: #888; font-size: 0.9rem; }
+        .trophy { font-size: 3rem; margin-bottom: 10px; }
+        .winner-banner {
+            background: linear-gradient(135deg, #e94560, #b83b50);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .winner-banner h2 { color: white; font-size: 1.5rem; margin-bottom: 5px; }
+        .winner-banner p { color: #ffddee; }
         .btn {
             background: #e94560;
             color: white;
@@ -50,26 +60,9 @@
             justify-content: space-between;
             align-items: center;
         }
-        .form-row {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-        }
-        input, select {
-            padding: 10px;
-            border: 1px solid #444;
-            border-radius: 6px;
-            background: #2a2a3e;
-            color: #eee;
-            font-size: 0.9rem;
-            flex: 1;
-            min-width: 120px;
-        }
-        input:focus, select:focus { outline: none; border-color: #e94560; }
         .player-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 10px;
         }
         .player-card {
@@ -90,6 +83,7 @@
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
+            align-items: center;
         }
         .badge {
             padding: 3px 10px;
@@ -98,15 +92,13 @@
             font-weight: 500;
         }
         .badge-group { background: #1e3a5f; color: #7eb8e8; }
-        .badge-round_of_32 { background: #1e4d2b; color: #7ee8a2; }
-        .badge-round_of_16 { background: #4d4520; color: #e8d87e; }
+        .badge-round_of_32, .badge-second_round { background: #1e4d2b; color: #7ee8a2; }
         .badge-quarter_final { background: #4d2b1e; color: #e8a27e; }
         .badge-semi_final { background: #4d1e2b; color: #e87e9e; }
         .badge-final { background: #3d1e4d; color: #c77ee8; }
         .status-scheduled { background: #333; color: #888; }
-        .status-live { background: #4d1e1e; color: #ff6b6b; animation: pulse 1s infinite; }
+        .status-live { background: #4d1e1e; color: #ff6b6b; }
         .status-completed { background: #1e4d2b; color: #7ee8a2; }
-        @keyframes pulse { 50% { opacity: 0.5; } }
         .match-players {
             display: flex;
             align-items: center;
@@ -116,27 +108,17 @@
         .match-player { flex: 1; }
         .match-player.right { text-align: right; }
         .match-player .name { font-weight: 600; }
+        .match-player .country { font-size: 0.8rem; color: #888; }
         .match-score {
             font-size: 1.5rem;
             font-weight: bold;
             padding: 8px 20px;
             background: #2a2a3e;
             border-radius: 8px;
-            cursor: pointer;
             min-width: 100px;
             text-align: center;
         }
-        .match-score:hover { background: #3a3a5e; }
-        .score-input {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .score-input input {
-            width: 60px;
-            text-align: center;
-            padding: 8px;
-        }
+        .match-score.winner { color: #7ee8a2; }
         .empty-state {
             text-align: center;
             color: #666;
@@ -147,6 +129,7 @@
             display: flex;
             gap: 10px;
             margin-bottom: 20px;
+            flex-wrap: wrap;
         }
         .tab {
             padding: 10px 20px;
@@ -171,63 +154,45 @@
         }
         .stat-value { font-size: 1.5rem; font-weight: bold; color: #e94560; }
         .stat-label { font-size: 0.8rem; color: #888; margin-top: 5px; }
+        .bracket-round { margin-bottom: 25px; }
+        .bracket-round h3 { color: #e94560; margin-bottom: 10px; font-size: 1rem; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🏆 Coupe du Monde de Fléchettes PDC</h1>
-            <div class="subtitle">Édition 2026/2027 — Suivi du tournoi</div>
+            <div class="trophy">🏆</div>
+            <h1>Coupe du Monde de Fléchettes PDC 2026</h1>
+            <div class="subtitle">BetVictor World Cup of Darts — 11-14 Juin 2026, Francfort</div>
         </header>
 
+        <div class="winner-banner">
+            <h2>🏆 Champion : Angleterre</h2>
+            <p>Luke Littler & Luke Humphries — ont battu les Pays-Bas 10-5 en finale</p>
+        </div>
+
         <div class="tabs">
-            <div class="tab active" onclick="showTab('dashboard')">📊 Tableau</div>
-            <div class="tab" onclick="showTab('players')">👥 Joueurs</div>
+            <div class="tab active" onclick="showTab('bracket')">🏆 Tableau</div>
+            <div class="tab" onclick="showTab('players')">👥 Joueurs (80)</div>
             <div class="tab" onclick="showTab('stats')">📈 Stats</div>
         </div>
 
-        <!-- Dashboard Tab -->
-        <div id="tab-dashboard">
+        <!-- Bracket Tab -->
+        <div id="tab-bracket">
             <div class="section">
-                <h2>
-                    <span>Matchs</span>
-                    <button class="btn btn-small" onclick="showMatchForm()">+ Nouveau match</button>
-                </h2>
-                <div id="match-form" class="hidden" style="margin-bottom: 15px;">
-                    <div class="form-row">
-                        <select id="match-stage">
-                            <option value="group">Phase de groupes</option>
-                            <option value="round_of_32">32èmes de finale</option>
-                            <option value="round_of_16">16èmes de finale</option>
-                            <option value="quarter_final">Quarts de finale</option>
-                            <option value="semi_final">Demi-finales</option>
-                            <option value="final">Finale</option>
-                        </select>
-                        <select id="match-p1"></select>
-                        <select id="match-p2"></select>
-                        <button class="btn" onclick="createMatch()">Créer</button>
-                        <button class="btn btn-secondary" onclick="hideMatchForm()">Annuler</button>
-                    </div>
-                </div>
-                <div id="matches-list"></div>
+                <h2>Phase finale</h2>
+                <div id="knockout-bracket"></div>
+            </div>
+            <div class="section">
+                <h2>Phase de groupes — Qualifiés</h2>
+                <div id="group-qualifiers"></div>
             </div>
         </div>
 
         <!-- Players Tab -->
         <div id="tab-players" class="hidden">
             <div class="section">
-                <h2>
-                    <span>Joueurs (<span id="player-count">0</span>)</span>
-                    <button class="btn btn-small" onclick="showPlayerForm()">+ Ajouter</button>
-                </h2>
-                <div id="player-form" class="hidden" style="margin-bottom: 15px;">
-                    <div class="form-row">
-                        <input type="text" id="player-name" placeholder="Nom du joueur">
-                        <input type="text" id="player-country" placeholder="Pays">
-                        <button class="btn" onclick="addPlayer()">Ajouter</button>
-                        <button class="btn btn-secondary" onclick="hidePlayerForm()">Annuler</button>
-                    </div>
-                </div>
+                <h2>Joueurs participants (40 nations, 80 joueurs)</h2>
                 <div id="players-list" class="player-grid"></div>
             </div>
         </div>
@@ -239,28 +204,104 @@
                 <div class="stats-grid" id="global-stats"></div>
             </div>
             <div class="section">
-                <h2>Meilleures moyennes</h2>
-                <div id="top-players"></div>
+                <h2>Podium</h2>
+                <div id="podium"></div>
             </div>
         </div>
     </div>
 
     <script>
-        // ===== Data layer (localStorage) =====
-        const DB_KEY = 'pdc_darts_2026';
-
-        function getDB() {
-            const data = localStorage.getItem(DB_KEY);
-            return data ? JSON.parse(data) : { players: [], matches: [] };
-        }
-
-        function saveDB(db) {
-            localStorage.setItem(DB_KEY, JSON.stringify(db));
-        }
-
-        function nextId(items) {
-            return items.length ? Math.max(...items.map(i => i.id)) + 1 : 1;
-        }
+        // ===== Tournament Data: 2026 PDC World Cup of Darts =====
+        const TOURNAMENT_DATA = {
+            players: [
+                // Top 4 seeds
+                { id: 1, name: "Luke Littler", country: "Angleterre", team: "Angleterre" },
+                { id: 2, name: "Luke Humphries", country: "Angleterre", team: "Angleterre" },
+                { id: 3, name: "Gian van Veen", country: "Pays-Bas", team: "Pays-Bas" },
+                { id: 4, name: "Michael van Gerwen", country: "Pays-Bas", team: "Pays-Bas" },
+                { id: 5, name: "Josh Rock", country: "Irlande du Nord", team: "Irlande du Nord" },
+                { id: 6, name: "Daryl Gurney", country: "Irlande du Nord", team: "Irlande du Nord" },
+                { id: 7, name: "Gary Anderson", country: "Écosse", team: "Écosse" },
+                { id: 8, name: "Cameron Menzies", country: "Écosse", team: "Écosse" },
+                // Group stage seeds
+                { id: 9, name: "Martin Schindler", country: "Allemagne", team: "Allemagne" },
+                { id: 10, name: "Ricardo Pietreczko", country: "Allemagne", team: "Allemagne" },
+                { id: 11, name: "Mike De Decker", country: "Belgique", team: "Belgique" },
+                { id: 12, name: "Dimitri Van den Bergh", country: "Belgique", team: "Belgique" },
+                { id: 13, name: "Jonny Clayton", country: "Pays de Galles", team: "Pays de Galles" },
+                { id: 14, name: "Nick Kenny", country: "Pays de Galles", team: "Pays de Galles" },
+                { id: 15, name: "William O'Connor", country: "Irlande", team: "Irlande" },
+                { id: 16, name: "Mickey Mansell", country: "Irlande", team: "Irlande" },
+                { id: 17, name: "Krzysztof Ratajski", country: "Pologne", team: "Pologne" },
+                { id: 18, name: "Sebastian Białecki", country: "Pologne", team: "Pologne" },
+                { id: 19, name: "Jeffrey de Graaf", country: "Suède", team: "Suède" },
+                { id: 20, name: "Oskar Lukasiak", country: "Suède", team: "Suède" },
+                { id: 21, name: "Damon Heta", country: "Australie", team: "Australie" },
+                { id: 22, name: "Adam Leek", country: "Australie", team: "Australie" },
+                { id: 23, name: "Karel Sedláček", country: "Tchéquie", team: "Tchéquie" },
+                { id: 24, name: "Adam Gawlas", country: "Tchéquie", team: "Tchéquie" },
+                { id: 25, name: "Mensur Suljović", country: "Autriche", team: "Autriche" },
+                { id: 26, name: "Rusty-Jake Rodriguez", country: "Autriche", team: "Autriche" },
+                { id: 27, name: "Madars Razma", country: "Lettonie", team: "Lettonie" },
+                { id: 28, name: "Valters Melderis", country: "Lettonie", team: "Lettonie" },
+                { id: 29, name: "Boris Krčmar", country: "Croatie", team: "Croatie" },
+                { id: 30, name: "Pero Ljubić", country: "Croatie", team: "Croatie" },
+                { id: 31, name: "Jani Haavisto", country: "Finlande", team: "Finlande" },
+                { id: 32, name: "Jonas Masalin", country: "Finlande", team: "Finlande" },
+                // Unseeded / other nations
+                { id: 33, name: "Cristo Reyes", country: "Espagne", team: "Espagne" },
+                { id: 34, name: "José Justicia", country: "Espagne", team: "Espagne" },
+                { id: 35, name: "Man Lok Leung", country: "Hong Kong", team: "Hong Kong" },
+                { id: 36, name: "Lok Yin Lee", country: "Hong Kong", team: "Hong Kong" },
+                { id: 37, name: "Benjamin Pratnemer", country: "Slovénie", team: "Slovénie" },
+                { id: 38, name: "Stefano Božiček", country: "Slovénie", team: "Slovénie" },
+                { id: 39, name: "Thibault Tricole", country: "France", team: "France" },
+                { id: 40, name: "Nicolas Thuillier", country: "France", team: "France" },
+                { id: 41, name: "Cor Dekker", country: "Norvège", team: "Norvège" },
+                { id: 42, name: "Kent Jøran Sivertsen", country: "Norvège", team: "Norvège" },
+                { id: 43, name: "Adam Sevada", country: "États-Unis", team: "États-Unis" },
+                { id: 44, name: "Stowe Buntz", country: "États-Unis", team: "États-Unis" },
+                { id: 45, name: "Haruki Muramatsu", country: "Japon", team: "Japon" },
+                { id: 46, name: "Motomu Sakai", country: "Japon", team: "Japon" },
+                { id: 47, name: "Phuay Wei Tan", country: "Singapour", team: "Singapour" },
+                { id: 48, name: "Paul Lim", country: "Singapour", team: "Singapour" },
+            ],
+            knockoutMatches: [
+                // Second round (13 June)
+                { id: 1, stage: "second_round", p1: "Angleterre", p1Players: [1,2], p2: "Espagne", p2Players: [33,34], score1: 8, score2: 5, status: "completed" },
+                { id: 2, stage: "second_round", p1: "Irlande du Nord", p1Players: [5,6], p2: "Belgique", p2Players: [11,12], score1: 8, score2: 7, status: "completed" },
+                { id: 3, stage: "second_round", p1: "Pays-Bas", p1Players: [3,4], p2: "Suède", p2Players: [19,20], score1: 8, score2: 6, status: "completed" },
+                { id: 4, stage: "second_round", p1: "Écosse", p1Players: [7,8], p2: "Norvège", p2Players: [41,42], score1: 8, score2: 0, status: "completed" },
+                { id: 5, stage: "second_round", p1: "Allemagne", p1Players: [9,10], p2: "Tchéquie", p2Players: [23,24], score1: 8, score2: 6, status: "completed" },
+                { id: 6, stage: "second_round", p1: "Pays de Galles", p1Players: [13,14], p2: "États-Unis", p2Players: [43,44], score1: 8, score2: 5, status: "completed" },
+                { id: 7, stage: "second_round", p1: "Lettonie", p1Players: [27,28], p2: "France", p2Players: [39,40], score1: 7, score2: 6, status: "completed" },
+                { id: 8, stage: "second_round", p1: "Irlande", p1Players: [15,16], p2: "Pologne", p2Players: [17,18], score1: 8, score2: 5, status: "completed" },
+                // Quarter-finals (14 June)
+                { id: 9, stage: "quarter_final", p1: "Écosse", p1Players: [7,8], p2: "Irlande", p2Players: [15,16], score1: 8, score2: 5, status: "completed" },
+                { id: 10, stage: "quarter_final", p1: "Angleterre", p1Players: [1,2], p2: "Pays de Galles", p2Players: [13,14], score1: 8, score2: 7, status: "completed" },
+                { id: 11, stage: "quarter_final", p1: "Irlande du Nord", p1Players: [5,6], p2: "Lettonie", p2Players: [27,28], score1: 8, score2: 7, status: "completed" },
+                { id: 12, stage: "quarter_final", p1: "Pays-Bas", p1Players: [3,4], p2: "Allemagne", p2Players: [9,10], score1: 8, score2: 4, status: "completed" },
+                // Semi-finals (14 June)
+                { id: 13, stage: "semi_final", p1: "Angleterre", p1Players: [1,2], p2: "Écosse", p2Players: [7,8], score1: 8, score2: 3, status: "completed" },
+                { id: 14, stage: "semi_final", p1: "Pays-Bas", p1Players: [3,4], p2: "Irlande du Nord", p2Players: [5,6], score1: 8, score2: 2, status: "completed" },
+                // Final (14 June)
+                { id: 15, stage: "final", p1: "Angleterre", p1Players: [1,2], p2: "Pays-Bas", p2Players: [3,4], score1: 10, score2: 5, status: "completed" },
+            ],
+            groupQualifiers: [
+                { group: "A", team: "Allemagne", players: [9,10] },
+                { group: "B", team: "Belgique", players: [11,12] },
+                { group: "C", team: "Pays de Galles", players: [13,14] },
+                { group: "D", team: "Irlande", players: [15,16] },
+                { group: "E", team: "Pologne", players: [17,18] },
+                { group: "F", team: "Suède", players: [19,20] },
+                { group: "G", team: "États-Unis", players: [43,44] },
+                { group: "H", team: "Tchéquie", players: [23,24] },
+                { group: "I", team: "France", players: [39,40] },
+                { group: "J", team: "Lettonie", players: [27,28] },
+                { group: "K", team: "Espagne", players: [33,34] },
+                { group: "L", team: "Norvège", players: [41,42] },
+            ]
+        };
 
         // ===== Tabs =====
         function showTab(tab) {
@@ -268,195 +309,80 @@
             event.target.classList.add('active');
             document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
             document.getElementById('tab-' + tab).classList.remove('hidden');
+            if (tab === 'bracket') renderBracket();
             if (tab === 'players') renderPlayers();
             if (tab === 'stats') renderStats();
-            if (tab === 'dashboard') renderMatches();
+        }
+
+        // ===== Bracket =====
+        function renderBracket() {
+            const stages = [
+                { key: 'second_round', label: '32èmes de finale (13 Juin)' },
+                { key: 'quarter_final', label: 'Quarts de finale (14 Juin)' },
+                { key: 'semi_final', label: 'Demi-finales (14 Juin)' },
+                { key: 'final', label: 'Finale (14 Juin)' },
+            ];
+            const stageLabels = {
+                second_round: '32èmes', quarter_final: 'Quarts', semi_final: 'Demi-finales', final: 'Finale'
+            };
+
+            document.getElementById('knockout-bracket').innerHTML = stages.map(s => {
+                const matches = TOURNAMENT_DATA.knockoutMatches.filter(m => m.stage === s.key);
+                return `
+                <div class="bracket-round">
+                    <h3>${s.label}</h3>
+                    ${matches.map(m => `
+                        <div class="match-card">
+                            <div class="match-header">
+                                <span class="badge badge-${m.stage}">${stageLabels[m.stage]}</span>
+                                <span class="badge status-completed">✅ Terminé</span>
+                            </div>
+                            <div class="match-players">
+                                <div class="match-player ${m.score1 > m.score2 ? '' : ''}">
+                                    <div class="name ${m.score1 > m.score2 ? 'winner' : ''}" style="${m.score1 > m.score2 ? 'color:#7ee8a2' : ''}">${m.p1}</div>
+                                    <div class="country">${m.p1Players.map(id => TOURNAMENT_DATA.players.find(p => p.id === id)?.name).join(' & ')}</div>
+                                </div>
+                                <div class="match-score ${m.score1 > m.score2 ? 'winner' : ''}">${m.score1} - ${m.score2}</div>
+                                <div class="match-player right">
+                                    <div class="name" style="${m.score2 > m.score1 ? 'color:#7ee8a2' : ''}">${m.p2}</div>
+                                    <div class="country">${m.p2Players.map(id => TOURNAMENT_DATA.players.find(p => p.id === id)?.name).join(' & ')}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                `;
+            }).join('');
+
+            // Group qualifiers
+            document.getElementById('group-qualifiers').innerHTML = `
+                <div class="player-grid">
+                    ${TOURNAMENT_DATA.groupQualifiers.map(g => `
+                        <div class="player-card">
+                            <div class="name">Groupe ${g.group} : ${g.team}</div>
+                            <div class="country">${g.players.map(id => TOURNAMENT_DATA.players.find(p => p.id === id)?.name).join(' & ')}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
         }
 
         // ===== Players =====
-        function showPlayerForm() {
-            document.getElementById('player-form').classList.remove('hidden');
-        }
-        function hidePlayerForm() {
-            document.getElementById('player-form').classList.add('hidden');
-            document.getElementById('player-name').value = '';
-            document.getElementById('player-country').value = '';
-        }
-
-        function addPlayer() {
-            const name = document.getElementById('player-name').value.trim();
-            const country = document.getElementById('player-country').value.trim();
-            if (!name || !country) return alert('Remplis tous les champs');
-            const db = getDB();
-            db.players.push({ id: nextId(db.players), name, country });
-            saveDB(db);
-            hidePlayerForm();
-            renderPlayers();
-            renderMatchPlayerSelects();
-        }
-
-        function deletePlayer(id) {
-            const db = getDB();
-            db.players = db.players.filter(p => p.id !== id);
-            db.matches = db.matches.filter(m => m.player1_id !== id && m.player2_id !== id);
-            saveDB(db);
-            renderPlayers();
-            renderMatches();
-            renderMatchPlayerSelects();
-        }
-
         function renderPlayers() {
-            const db = getDB();
-            document.getElementById('player-count').textContent = db.players.length;
             const list = document.getElementById('players-list');
-            if (db.players.length === 0) {
-                list.innerHTML = '<div class="empty-state">Aucun joueur. Clique sur "+ Ajouter" pour commencer.</div>';
-                return;
-            }
-            list.innerHTML = db.players.map(p => `
+            list.innerHTML = TOURNAMENT_DATA.players.map(p => `
                 <div class="player-card">
-                    <div class="name">${escapeHtml(p.name)}</div>
-                    <div class="country">${escapeHtml(p.country)}</div>
-                    <button class="btn btn-small btn-secondary" style="margin-top:8px" onclick="deletePlayer(${p.id})">Supprimer</button>
+                    <div class="name">${p.name}</div>
+                    <div class="country">${p.country} — Équipe ${p.team}</div>
                 </div>
             `).join('');
         }
 
-        // ===== Matches =====
-        function showMatchForm() {
-            renderMatchPlayerSelects();
-            document.getElementById('match-form').classList.remove('hidden');
-        }
-        function hideMatchForm() {
-            document.getElementById('match-form').classList.add('hidden');
-        }
-
-        function renderMatchPlayerSelects() {
-            const db = getDB();
-            const options = db.players.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${escapeHtml(p.country)})</option>`).join('');
-            document.getElementById('match-p1').innerHTML = options;
-            document.getElementById('match-p2').innerHTML = options;
-        }
-
-        function createMatch() {
-            const db = getDB();
-            const stage = document.getElementById('match-stage').value;
-            const p1 = parseInt(document.getElementById('match-p1').value);
-            const p2 = parseInt(document.getElementById('match-p2').value);
-            if (!p1 || !p2) return alert('Sélectionne deux joueurs');
-            if (p1 === p2) return alert('Les deux joueurs doivent être différents');
-            db.matches.push({
-                id: nextId(db.matches),
-                stage,
-                player1_id: p1,
-                player2_id: p2,
-                player1_score: 0,
-                player2_score: 0,
-                status: 'scheduled'
-            });
-            saveDB(db);
-            hideMatchForm();
-            renderMatches();
-        }
-
-        function deleteMatch(id) {
-            const db = getDB();
-            db.matches = db.matches.filter(m => m.id !== id);
-            saveDB(db);
-            renderMatches();
-        }
-
-        function toggleScoreEdit(matchId) {
-            const db = getDB();
-            const match = db.matches.find(m => m.id === matchId);
-            if (!match) return;
-            const scoreEl = document.getElementById('score-' + matchId);
-            if (scoreEl.dataset.editing === 'true') {
-                // Save
-                const s1 = parseInt(document.getElementById('score1-' + matchId).value) || 0;
-                const s2 = parseInt(document.getElementById('score2-' + matchId).value) || 0;
-                match.player1_score = s1;
-                match.player2_score = s2;
-                match.status = 'completed';
-                saveDB(db);
-                renderMatches();
-            } else {
-                scoreEl.dataset.editing = 'true';
-                scoreEl.innerHTML = `
-                    <div class="score-input">
-                        <input type="number" id="score1-${matchId}" value="${match.player1_score}" min="0">
-                        <span>-</span>
-                        <input type="number" id="score2-${matchId}" value="${match.player2_score}" min="0">
-                        <button class="btn btn-small" onclick="toggleScoreEdit(${matchId})">OK</button>
-                    </div>
-                `;
-            }
-        }
-
-        function cycleStatus(matchId) {
-            const db = getDB();
-            const match = db.matches.find(m => m.id === matchId);
-            if (!match) return;
-            const statuses = ['scheduled', 'live', 'completed'];
-            match.status = statuses[(statuses.indexOf(match.status) + 1) % statuses.length];
-            saveDB(db);
-            renderMatches();
-        }
-
-        function renderMatches() {
-            const db = getDB();
-            const list = document.getElementById('matches-list');
-            if (db.matches.length === 0) {
-                list.innerHTML = '<div class="empty-state">Aucun match. Clique sur "+ Nouveau match" pour créer le premier.</div>';
-                return;
-            }
-            const stageLabels = {
-                group: 'Phase de groupes',
-                round_of_32: '32èmes',
-                round_of_16: '16èmes',
-                quarter_final: 'Quarts',
-                semi_final: 'Demi-finales',
-                final: 'Finale'
-            };
-            const statusLabels = { scheduled: 'À venir', live: '🔴 En direct', completed: '✅ Terminé' };
-
-            list.innerHTML = db.matches.map(m => {
-                const p1 = db.players.find(p => p.id === m.player1_id);
-                const p2 = db.players.find(p => p.id === m.player2_id);
-                return `
-                <div class="match-card">
-                    <div class="match-header">
-                        <span class="badge badge-${m.stage}">${stageLabels[m.stage] || m.stage}</span>
-                        <span class="badge status-${m.status}" onclick="cycleStatus(${m.id})" style="cursor:pointer">${statusLabels[m.status]}</span>
-                    </div>
-                    <div class="match-players">
-                        <div class="match-player">
-                            <div class="name">${p1 ? escapeHtml(p1.name) : '?'}</div>
-                            <div style="font-size:0.8rem;color:#888">${p1 ? escapeHtml(p1.country) : ''}</div>
-                        </div>
-                        <div class="match-score" id="score-${m.id}" data-editing="false" onclick="toggleScoreEdit(${m.id})">
-                            ${m.player1_score} - ${m.player2_score}
-                        </div>
-                        <div class="match-player right">
-                            <div class="name">${p2 ? escapeHtml(p2.name) : '?'}</div>
-                            <div style="font-size:0.8rem;color:#888">${p2 ? escapeHtml(p2.country) : ''}</div>
-                        </div>
-                    </div>
-                    <div style="text-align:center;margin-top:10px">
-                        <button class="btn btn-small btn-secondary" onclick="deleteMatch(${m.id})">Supprimer</button>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
         // ===== Stats =====
         function renderStats() {
-            const db = getDB();
-            const totalPlayers = db.players.length;
-            const totalMatches = db.matches.length;
-            const completed = db.matches.filter(m => m.status === 'completed').length;
-            const live = db.matches.filter(m => m.status === 'live').length;
+            const totalPlayers = TOURNAMENT_DATA.players.length;
+            const totalMatches = TOURNAMENT_DATA.knockoutMatches.length;
+            const nations = [...new Set(TOURNAMENT_DATA.players.map(p => p.country))].length;
 
             document.getElementById('global-stats').innerHTML = `
                 <div class="stat-card">
@@ -464,53 +390,41 @@
                     <div class="stat-label">Joueurs</div>
                 </div>
                 <div class="stat-card">
+                    <div class="stat-value">${nations}</div>
+                    <div class="stat-label">Nations</div>
+                </div>
+                <div class="stat-card">
                     <div class="stat-value">${totalMatches}</div>
-                    <div class="stat-label">Matchs</div>
+                    <div class="stat-label">Matchs phase finale</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">${completed}</div>
-                    <div class="stat-label">Terminés</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value">${live}</div>
-                    <div class="stat-label">En direct</div>
+                    <div class="stat-value">40</div>
+                    <div class="stat-label">Équipes au total</div>
                 </div>
             `;
 
-            // Wins per player
-            const wins = {};
-            db.matches.filter(m => m.status === 'completed').forEach(m => {
-                const winner = m.player1_score > m.player2_score ? m.player1_id : m.player2_id;
-                wins[winner] = (wins[winner] || 0) + 1;
-            });
-
-            const topPlayers = db.players
-                .map(p => ({ ...p, wins: wins[p.id] || 0 }))
-                .sort((a, b) => b.wins - a.wins)
-                .slice(0, 10);
-
-            document.getElementById('top-players').innerHTML = topPlayers.length ? `
+            document.getElementById('podium').innerHTML = `
                 <div class="player-grid">
-                    ${topPlayers.map((p, i) => `
-                        <div class="player-card">
-                            <div class="name">${i + 1}. ${escapeHtml(p.name)}</div>
-                            <div class="country">${p.wins} victoire(s) — ${escapeHtml(p.country)}</div>
-                        </div>
-                    `).join('')}
+                    <div class="player-card" style="border-left-color:#ffd700;background:rgba(255,215,0,0.1)">
+                        <div class="name">🥇 Angleterre</div>
+                        <div class="country">Luke Littler & Luke Humphries — 6ème titre</div>
+                    </div>
+                    <div class="player-card" style="border-left-color:#c0c0c0">
+                        <div class="name">🥈 Pays-Bas</div>
+                        <div class="country">Gian van Veen & Michael van Gerwen</div>
+                    </div>
+                    <div class="player-card" style="border-left-color:#cd7f32">
+                        <div class="name">🥉 Demi-finalistes</div>
+                        <div class="country">Écosse (Anderson/Menzies) & Irlande du Nord (Rock/Gurney)</div>
+                    </div>
                 </div>
-            ` : '<div class="empty-state">Pas encore de matchs terminés</div>';
-        }
-
-        // ===== Utils =====
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, c => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
+            `;
         }
 
         // ===== Init =====
-        renderMatches();
+        renderBracket();
         renderPlayers();
+        renderStats();
     </script>
 </body>
 </html>
